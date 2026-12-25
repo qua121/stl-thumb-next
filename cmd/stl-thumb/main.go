@@ -12,7 +12,7 @@ import (
 	"strconv"
 	"strings"
 
-	stlthumb "stl-thumb-next"
+	stlthumb "github.com/qua121/stl-thumb-next"
 )
 
 var version = "1.0.0"

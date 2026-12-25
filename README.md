@@ -4,7 +4,7 @@
 3MF and G-code. This is a maintained successor of
 [stl-thumb](https://github.com/unlimitedbacon/stl-thumb).
 
-[![tests](https://github.com/@OWNER@/stl-thumb-next/actions/workflows/test.yml/badge.svg)](https://github.com/@OWNER@/stl-thumb-next/actions/workflows/test.yml)
+[![tests](https://github.com/qua121/stl-thumb-next/actions/workflows/test.yml/badge.svg)](https://github.com/qua121/stl-thumb-next/actions/workflows/test.yml)
 
 ![The file manager of GNOME shows a boat, a gear, a knot, a pawn, a vase and a red and white rocket instead of icons](docs/files.png)
 
@@ -22,7 +22,7 @@ A model with 200,000 triangles takes about 0.15 seconds.
 ## Install
 
 **Debian, Ubuntu, Mint, Raspberry Pi OS**: get the `.deb` file from the
-[releases](https://github.com/@OWNER@/stl-thumb-next/releases/latest), then
+[releases](https://github.com/qua121/stl-thumb-next/releases/latest), then
 
     sudo apt install ./stl-thumb-next_*.deb
 
@@ -32,7 +32,7 @@ A model with 200,000 triangles takes about 0.15 seconds.
 
 **From source**, with [Go](https://go.dev) 1.21 or newer, for all others:
 
-    git clone https://github.com/@OWNER@/stl-thumb-next
+    git clone https://github.com/qua121/stl-thumb-next
     cd stl-thumb-next
     make && sudo make install PREFIX=/usr
 
@@ -112,6 +112,7 @@ All other options are the same, and so are the default colors.
 ## In a Go program
 
 ```go
+// import stlthumb "github.com/qua121/stl-thumb-next"
 data, _ := os.ReadFile("model.stl")
 picture, err := stlthumb.Thumbnail(data, ".stl", stlthumb.DefaultOptions(), true)
 ```
@@ -126,9 +127,9 @@ download, it is also tested with random damaged files
 
 Also in this series:
 
-- [tmux-resurrect-next](https://github.com/@OWNER@/tmux-resurrect-next): your tmux sessions, back after a restart
-- [cmatrix-next](https://github.com/@OWNER@/cmatrix-next): the falling characters of "The Matrix" for your terminal
-- [aichat-next](https://github.com/@OWNER@/aichat-next): language models in your terminal, with MCP tools
+- [tmux-resurrect-next](https://github.com/qua121/tmux-resurrect-next): your tmux sessions, back after a restart
+- [cmatrix-next](https://github.com/qua121/cmatrix-next): the falling characters of "The Matrix" for your terminal
+- [aichat-next](https://github.com/qua121/aichat-next): language models in your terminal, with MCP tools
 
 ## Credits
 

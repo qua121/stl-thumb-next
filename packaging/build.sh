@@ -51,7 +51,7 @@ Package: $name
 Version: $version
 Architecture: ${pair#*/}
 Maintainer: The stl-thumb-next contributors
-Homepage: https://github.com/@OWNER@/stl-thumb-next
+Homepage: https://github.com/qua121/stl-thumb-next
 Installed-Size: $(du -sk "$root/usr" | cut -f1)
 Section: graphics
 Priority: optional
@@ -74,7 +74,7 @@ Version: ${version//-/\~}
 Release: 1
 Summary: $summary
 License: MIT
-URL: https://github.com/@OWNER@/stl-thumb-next
+URL: https://github.com/qua121/stl-thumb-next
 Provides: stl-thumb = %{version}
 Conflicts: stl-thumb
 AutoReqProv: no
