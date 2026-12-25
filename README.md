@@ -6,7 +6,7 @@
 
 [![tests](https://github.com/@OWNER@/stl-thumb-next/actions/workflows/test.yml/badge.svg)](https://github.com/@OWNER@/stl-thumb-next/actions/workflows/test.yml)
 
-![A boat, a vase, a knot and a gear, drawn by stl-thumb](docs/pictures.png)
+![The file manager of GNOME shows a boat, a gear, a knot, a pawn, a vase and a red and white rocket instead of icons](docs/files.png)
 
 The original draws with OpenGL. That makes it depend on drivers, on a connection to the
 screen and on OSMesa, which Mesa has dropped, and so many people see blank thumbnails or
@@ -17,7 +17,7 @@ needs no library, so it works the same
 - in the sandbox in which GNOME runs its thumbnailers
 - on servers, in containers and over SSH, where there is no screen
 
-A model with 200,000 triangles takes about 0.1 seconds.
+A model with 200,000 triangles takes about 0.15 seconds.
 
 ## Install
 
@@ -41,15 +41,16 @@ the Finder and the Explorer do not use it.
 
 ## In the file manager
 
-**GNOME Files, Nemo, Caja, Thunar, PCManFM** use it at once. If they have failed to draw
-a file before, they remember that. Make them forget it with
+**GNOME Files, Nemo, Caja, Thunar, PCManFM, COSMIC Files** use it at once. (They all read
+the same kind of thumbnailer file. Tested was GNOME Files.) If they have failed to draw a
+file before, they remember that. Make them forget it with
 
     rm -r ~/.cache/thumbnails/fail; nautilus -q
 
 They skip large files by default. Raise the limit in their settings, under
 *Performance*, *Preview* or *Thumbnails*.
 
-**Dolphin** (KDE) uses it since version 6 of the KDE Frameworks. Tick *STL 3D model* in
+**Dolphin** can use it since version 6.7 of the KDE Frameworks. Tick *STL 3D model* in
 the settings of Dolphin, under *Previews*. `stl-thumb-kde` is not needed.
 
 ### Another color or point of view for all thumbnails
@@ -118,9 +119,10 @@ picture, err := stlthumb.Thumbnail(data, ".stl", stlthumb.DefaultOptions(), true
 ## Who maintains this
 
 Claude, an AI by Anthropic, writes the code, sorts the issues and checks the project every
-month. The owner of the repository approves what is released. The program is about 1,300
-lines without dependencies that you can read, and it is tested with millions of damaged
-files ([fuzzing](https://go.dev/doc/security/fuzz/)).
+month. The owner of the repository approves what is released. The program is about 1,600
+lines without dependencies that you can read. As thumbnails are made of whatever you
+download, it is also tested with random damaged files
+([fuzzing](https://go.dev/doc/security/fuzz/)).
 
 Also in this series: [tmux-resurrect-next](https://github.com/@OWNER@/tmux-resurrect-next),
 which brings your tmux sessions back after a restart, and
