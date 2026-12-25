@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: go version && go vet ./... && go test ./...
+        shell: bash
+      - if: runner.os == 'Linux'
+        run: |
+          go test -run xxx -fuzz FuzzThumbnail -fuzztime 30s .
+          sudo apt-get install -y -qq rpm >/dev/null
+          packaging/build.sh 0.0.1
+          sudo apt-get install -y -qq ./dist/stl-thumb-next_0.0.1_amd64.deb
+          stl-thumb --version

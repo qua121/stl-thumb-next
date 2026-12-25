@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- File types that older systems do not know, or confuse with something else -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="model/stl">
+    <comment>STL 3D model</comment>
+    <glob pattern="*.stl"/>
+    <alias type="model/x.stl-ascii"/>
+    <alias type="model/x.stl-binary"/>
+  </mime-type>
+  <mime-type type="model/obj">
+    <comment>OBJ 3D model</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.obj" weight="60"/>
+  </mime-type>
+  <mime-type type="model/3mf">
+    <comment>3MF 3D model</comment>
+    <sub-class-of type="application/zip"/>
+    <glob pattern="*.3mf"/>
+    <alias type="application/vnd.ms-3mfdocument"/>
+  </mime-type>
+  <mime-type type="text/x.gcode">
+    <comment>G-code file</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.gcode"/>
+  </mime-type>
+  <mime-type type="application/x-bgcode">
+    <comment>Binary G-code file</comment>
+    <magic><match type="string" value="GCDE" offset="0"/></magic>
+    <glob pattern="*.bgcode"/>
+  </mime-type>
+</mime-info>
