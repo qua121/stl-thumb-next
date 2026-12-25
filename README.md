@@ -124,10 +124,11 @@ lines without dependencies that you can read. As thumbnails are made of whatever
 download, it is also tested with random damaged files
 ([fuzzing](https://go.dev/doc/security/fuzz/)).
 
-Also in this series: [tmux-resurrect-next](https://github.com/@OWNER@/tmux-resurrect-next),
-which brings your tmux sessions back after a restart, and
-[cmatrix-next](https://github.com/@OWNER@/cmatrix-next), the falling characters of "The
-Matrix" for your terminal.
+Also in this series:
+
+- [tmux-resurrect-next](https://github.com/@OWNER@/tmux-resurrect-next): your tmux sessions, back after a restart
+- [cmatrix-next](https://github.com/@OWNER@/cmatrix-next): the falling characters of "The Matrix" for your terminal
+- [aichat-next](https://github.com/@OWNER@/aichat-next): language models in your terminal, with MCP tools
 
 ## Credits
 
