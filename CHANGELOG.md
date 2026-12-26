@@ -3,7 +3,7 @@
 Numbers are issues and pull requests of
 [unlimitedbacon/stl-thumb](https://github.com/unlimitedbacon/stl-thumb/issues).
 
-### 1.0.0, unreleased
+### 1.0.0, 2026-12-26
 
 The first release: stl-thumb, written anew without OpenGL. The options and colors are those
 of stl-thumb 0.5.
