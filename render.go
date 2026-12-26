@@ -91,7 +91,7 @@ func Render(m *Mesh, o Options) (*image.NRGBA, error) {
 		}
 	}
 	zoom := min32(float32(w)/(maxX-minX), float32(h)/(maxY-minY)) * (1 - 2*margin)
-	if zoom-zoom != 0 { // a model without any extent in the picture
+	if !isFinite(zoom) { // a model without any extent in the picture
 		return nil, errEmpty
 	}
 	midX := float32(w)/2 - zoom*(minX+maxX)/2

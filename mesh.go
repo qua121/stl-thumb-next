@@ -24,9 +24,13 @@ func (a vec) unit() vec {
 	return a.scale(1 / n)
 }
 
+// isFinite is false for infinity and for what is not a number. (x-x == 0 would not do: on
+// ARM and others, a multiplication and a subtraction can be one step, without rounding.)
+func isFinite(x float32) bool { return x >= -math.MaxFloat32 && x <= math.MaxFloat32 }
+
 func (a vec) finite() bool {
 	for _, x := range a {
-		if x-x != 0 { // infinite or not a number
+		if !isFinite(x) {
 			return false
 		}
 	}
