@@ -1,17 +1,16 @@
-# stl-thumb-next
+# meshglance
 
 **Pictures of your 3D models in the file manager, without a graphics card.** STL, OBJ,
-3MF and G-code. This is a maintained successor of
-[stl-thumb](https://github.com/unlimitedbacon/stl-thumb).
+3MF and G-code.
 
-[![tests](https://github.com/qua121/stl-thumb-next/actions/workflows/test.yml/badge.svg)](https://github.com/qua121/stl-thumb-next/actions/workflows/test.yml)
+[![tests](https://github.com/qua121/meshglance/actions/workflows/test.yml/badge.svg)](https://github.com/qua121/meshglance/actions/workflows/test.yml)
 
 ![The file manager of GNOME shows a boat, a gear, a knot, a pawn, a vase and a red and white rocket instead of icons](docs/files.png)
 
-The original draws with OpenGL. That makes it depend on drivers, on a connection to the
-screen and on OSMesa, which Mesa has dropped, and so many people see blank thumbnails or
-none at all. This version draws with the processor. It is a single program of 2.5 MB that
-needs no library, so it works the same
+Other programs for this draw with OpenGL. That makes them depend on drivers and on a
+connection to the screen, and so many people see blank thumbnails or none at all. meshglance
+draws with the processor. It is a single program of 2.5 MB that needs no library, so it works
+the same
 
 - on Wayland and X11, with any graphics card and any driver
 - in the sandbox in which GNOME runs its thumbnailers
@@ -19,21 +18,24 @@ needs no library, so it works the same
 
 A model with 200,000 triangles takes about 0.15 seconds.
 
+It follows [stl-thumb](https://github.com/unlimitedbacon/stl-thumb) by Tyler Anderson: the
+look of the pictures and the options are the same, the program is written anew.
+
 ## Install
 
 **Debian, Ubuntu, Mint, Raspberry Pi OS**: get the `.deb` file from the
-[releases](https://github.com/qua121/stl-thumb-next/releases/latest), then
+[releases](https://github.com/qua121/meshglance/releases/latest), then
 
-    sudo apt install ./stl-thumb-next_*.deb
+    sudo apt install ./meshglance_*.deb
 
 **Fedora, openSUSE**: get the `.rpm` file, then
 
-    sudo dnf install ./stl-thumb-next-*.rpm      # or: sudo zypper install …
+    sudo dnf install ./meshglance-*.rpm      # or: sudo zypper install …
 
 **From source**, with [Go](https://go.dev) 1.21 or newer, for all others:
 
-    git clone https://github.com/qua121/stl-thumb-next
-    cd stl-thumb-next
+    git clone https://github.com/qua121/meshglance
+    cd meshglance
     make && sudo make install PREFIX=/usr
 
 The releases also have programs for macOS and Windows. There it works as a command only:
@@ -53,27 +55,30 @@ They skip large files by default. Raise the limit in their settings, under
 **Dolphin** can use it since version 6.7 of the KDE Frameworks. Tick *STL 3D model* in
 the settings of Dolphin, under *Previews*. `stl-thumb-kde` is not needed.
 
+If stl-thumb is installed as well, the file manager takes one of the two. Remove stl-thumb to
+be sure that it is this one.
+
 ### Another color or point of view for all thumbnails
 
 Copy the file that tells file managers how to call it, and add options to its `Exec` line:
 
     mkdir -p ~/.local/share/thumbnailers
-    cp /usr/share/thumbnailers/stl-thumb.thumbnailer ~/.local/share/thumbnailers/
+    cp /usr/share/thumbnailers/meshglance.thumbnailer ~/.local/share/thumbnailers/
 
 For example, orange models that are seen from the front:
 
-    Exec=stl-thumb -m 301400 ff8c1a ffffff -c 1,-4,1 -f png -s %s %i %o
+    Exec=meshglance -m 301400 ff8c1a ffffff -c 1,-4,1 -f png -s %s %i %o
 
 `rm -r ~/.cache/thumbnails` then makes all pictures anew.
 
 ## On the command line
 
-    stl-thumb model.stl picture.png              # 1024 x 768
-    stl-thumb -s 512 model.3mf picture.png       # 512 x 512
-    stl-thumb model.stl                          # shows it in the terminal
-    curl -s https://example.com/x.stl | stl-thumb -s 256 - - > x.png
+    meshglance model.stl picture.png              # 1024 x 768
+    meshglance -s 512 model.3mf picture.png       # 512 x 512
+    meshglance model.stl                          # shows it in the terminal
+    curl -s https://example.com/x.stl | meshglance -s 256 - - > x.png
 
-    for f in *.stl; do stl-thumb -s 512 "$f" "${f%.stl}.png"; done
+    for f in *.stl; do meshglance -s 512 "$f" "${f%.stl}.png"; done
 
 | Option | |
 |---|---|
@@ -112,9 +117,9 @@ All other options are the same, and so are the default colors.
 ## In a Go program
 
 ```go
-// import stlthumb "github.com/qua121/stl-thumb-next"
+// import "github.com/qua121/meshglance"
 data, _ := os.ReadFile("model.stl")
-picture, err := stlthumb.Thumbnail(data, ".stl", stlthumb.DefaultOptions(), true)
+picture, err := meshglance.Thumbnail(data, ".stl", meshglance.DefaultOptions(), true)
 ```
 
 ## Who maintains this
@@ -127,9 +132,9 @@ download, it is also tested with random damaged files
 
 Also in this series:
 
-- [tmux-resurrect-next](https://github.com/qua121/tmux-resurrect-next): your tmux sessions, back after a restart
-- [cmatrix-next](https://github.com/qua121/cmatrix-next): the falling characters of "The Matrix" for your terminal
-- [aichat-next](https://github.com/qua121/aichat-next): language models in your terminal, with MCP tools
+- [tmux-encore](https://github.com/qua121/tmux-encore): your tmux sessions, back after a restart
+- [kanafall](https://github.com/qua121/kanafall): the falling characters of "The Matrix" for your terminal
+- [termparley-ai](https://github.com/qua121/termparley-ai): language models in your terminal, with MCP tools
 
 ## Credits
 

@@ -1,4 +1,4 @@
-// The command stl-thumb makes pictures of 3D models, for file managers and scripts.
+// The command meshglance makes pictures of 3D models, for file managers and scripts.
 package main
 
 import (
@@ -12,12 +12,12 @@ import (
 	"strconv"
 	"strings"
 
-	stlthumb "github.com/qua121/stl-thumb-next"
+	"github.com/qua121/meshglance"
 )
 
 var version = "1.0.0"
 
-const usage = `Usage: stl-thumb [options] MODEL_FILE [IMG_FILE]
+const usage = `Usage: meshglance [options] MODEL_FILE [IMG_FILE]
 
 Makes a picture of an STL, OBJ, 3MF or G-code file. "-" is the standard input or
 output. Without IMG_FILE, or with -x, the picture is shown in the terminal.
@@ -42,13 +42,13 @@ Accepted for compatibility: -v, --recalc-normals
 
 func main() {
 	if err := run(os.Args[1:], os.Stdin, os.Stdout); err != nil {
-		fmt.Fprintln(os.Stderr, "stl-thumb:", err)
+		fmt.Fprintln(os.Stderr, "meshglance:", err)
 		os.Exit(1)
 	}
 }
 
 func run(args []string, stdin io.Reader, stdout io.Writer) error {
-	o := stlthumb.DefaultOptions()
+	o := meshglance.DefaultOptions()
 	var files []string
 	format, embedded, show, sized := "", true, false, false
 
@@ -135,17 +135,17 @@ func run(args []string, stdin io.Reader, stdout io.Writer) error {
 			_, err = io.WriteString(stdout, usage)
 			return err
 		case "-V", "--version":
-			_, err = fmt.Fprintln(stdout, "stl-thumb", version, "(stl-thumb-next)")
+			_, err = fmt.Fprintln(stdout, "meshglance", version)
 			return err
 		default:
-			err = fmt.Errorf("unknown option %s. See stl-thumb --help", arg)
+			err = fmt.Errorf("unknown option %s. See meshglance --help", arg)
 		}
 		if err != nil {
 			return err
 		}
 	}
 	if len(files) == 0 || len(files) > 2 {
-		return fmt.Errorf("one model and one picture, please. See stl-thumb --help")
+		return fmt.Errorf("one model and one picture, please. See meshglance --help")
 	}
 
 	data, err := read(files[0], stdin)
@@ -156,12 +156,12 @@ func run(args []string, stdin io.Reader, stdout io.Writer) error {
 	if show && !sized {
 		o.Width, o.Height = 72, 72
 	}
-	picture, err := stlthumb.Thumbnail(data, filepath.Ext(files[0]), o, embedded)
+	picture, err := meshglance.Thumbnail(data, filepath.Ext(files[0]), o, embedded)
 	if err != nil {
 		return fmt.Errorf("%s: %w", files[0], err)
 	}
 	if show {
-		return stlthumb.Blocks(stdout, picture)
+		return meshglance.Blocks(stdout, picture)
 	}
 	if format == "" {
 		// a name without a known ending gets a PNG picture, as file managers want it
@@ -171,14 +171,14 @@ func run(args []string, stdin io.Reader, stdout io.Writer) error {
 		}
 	}
 	if files[1] == "-" {
-		return stlthumb.Encode(stdout, picture, format)
+		return meshglance.Encode(stdout, picture, format)
 	}
 	out, err := os.Create(files[1])
 	if err != nil {
 		return err
 	}
 	buffered := bufio.NewWriter(out)
-	if err = stlthumb.Encode(buffered, picture, format); err == nil {
+	if err = meshglance.Encode(buffered, picture, format); err == nil {
 		err = buffered.Flush()
 	}
 	if closed := out.Close(); err == nil {
@@ -199,7 +199,7 @@ func read(name string, stdin io.Reader) ([]byte, error) {
 	defer file.Close()
 	switch strings.ToLower(filepath.Ext(name)) {
 	case ".gcode", ".gco", ".g", ".bgcode":
-		return io.ReadAll(io.LimitReader(file, stlthumb.GcodeHeader))
+		return io.ReadAll(io.LimitReader(file, meshglance.GcodeHeader))
 	}
 	size := int64(0)
 	if info, err := file.Stat(); err == nil {

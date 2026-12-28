@@ -1,22 +1,22 @@
 PREFIX ?= /usr/local
 VERSION ?= $(shell git describe --tags --always 2>/dev/null)
 
-stl-thumb: *.go cmd/stl-thumb/*.go go.mod
-	CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=$(VERSION)" -o $@ ./cmd/stl-thumb
+meshglance: *.go cmd/meshglance/*.go go.mod
+	CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=$(VERSION)" -o $@ ./cmd/meshglance
 
-install: stl-thumb
+install: meshglance
 	install -d "$(DESTDIR)$(PREFIX)/bin" "$(DESTDIR)$(PREFIX)/share/thumbnailers"
-	install -m 755 stl-thumb "$(DESTDIR)$(PREFIX)/bin/stl-thumb"
-	install -m 644 packaging/stl-thumb.thumbnailer "$(DESTDIR)$(PREFIX)/share/thumbnailers/stl-thumb.thumbnailer"
+	install -m 755 meshglance "$(DESTDIR)$(PREFIX)/bin/meshglance"
+	install -m 644 packaging/meshglance.thumbnailer "$(DESTDIR)$(PREFIX)/share/thumbnailers/meshglance.thumbnailer"
 
 uninstall:
-	rm -f "$(DESTDIR)$(PREFIX)/bin/stl-thumb" "$(DESTDIR)$(PREFIX)/share/thumbnailers/stl-thumb.thumbnailer"
+	rm -f "$(DESTDIR)$(PREFIX)/bin/meshglance" "$(DESTDIR)$(PREFIX)/share/thumbnailers/meshglance.thumbnailer"
 
 check:
 	go vet ./...
 	go test ./...
 
 clean:
-	rm -f stl-thumb
+	rm -f meshglance
 
 .PHONY: install uninstall check clean

@@ -1,5 +1,5 @@
-// Package stlthumb draws pictures of 3D models without a GPU.
-package stlthumb
+// Package meshglance draws pictures of 3D models without a GPU.
+package meshglance
 
 import (
 	"errors"

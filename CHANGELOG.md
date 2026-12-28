@@ -5,8 +5,8 @@ Numbers are issues and pull requests of
 
 ### 1.0.0, 2026-12-26
 
-The first release: stl-thumb, written anew without OpenGL. The options and colors are those
-of stl-thumb 0.5.
+The first release of meshglance: what stl-thumb does, written anew without OpenGL. The
+options and colors are those of stl-thumb 0.5. The command is `meshglance`.
 
 - Draws with the processor. It needs no graphics driver, no screen and no library.
   (55, 58, 94, 116, 117, 118, 121, 123, 125, 132, 133, 134)

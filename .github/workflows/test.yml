@@ -36,5 +36,5 @@ jobs:
           go test -run xxx -fuzz FuzzThumbnail -fuzztime 30s .
           sudo apt-get install -y -qq rpm >/dev/null
           packaging/build.sh 0.0.1
-          sudo apt-get install -y -qq ./dist/stl-thumb-next_0.0.1_amd64.deb
-          stl-thumb --version
+          sudo apt-get install -y -qq ./dist/meshglance_0.0.1_amd64.deb
+          meshglance --version

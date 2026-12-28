@@ -1,4 +1,4 @@
-package stlthumb
+package meshglance
 
 import (
 	"image"
